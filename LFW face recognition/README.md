@@ -1,20 +1,20 @@
 # 👤 Face Recognition using CNN — Labeled Faces in the Wild (LFW)
 
-**Name:** Akshat Garg  
+**Name:** Avnish Singh
 
-**Registration Number:** 23BCE10641
+**Registration Number:** 23BCE11090
 
-**Application Number:** IN26011052
+**Application Number:** IN26011337
 
 **Batch Number:** 1A
 
-**Email ID:** akshat.23bce10641@vitbhopal.ac.in 
+**Email ID:** avnish.23bce11090@vitbhopal.ac.in
 
-A deep learning project that recognizes **faces of 7 public figures** from the **LFW (Labeled Faces in the Wild)** dataset using a custom **Convolutional Neural Network (CNN)** built with TensorFlow/Keras, targeting **90%+ accuracy**.
+A deep learning project that recognizes **faces of 7 public figures** from the **Labeled Faces in the Wild (LFW)** dataset using a custom **Convolutional Neural Network (CNN)** built with TensorFlow/Keras, targeting **90%+ accuracy**.
 
 ---
 
-## 📋 Table of Contents
+# 📋 Table of Contents
 
 - [Overview](#overview)
 - [Dataset](#dataset)
@@ -24,30 +24,32 @@ A deep learning project that recognizes **faces of 7 public figures** from the *
 - [Tech Stack](#tech-stack)
 - [Getting Started](#getting-started)
 - [Project Structure](#project-structure)
+- [Author](#author)
 
 ---
 
-## 🔍 Overview
+# 🔍 Overview
 
-Face recognition is a fundamental task in computer vision with applications in security, authentication, and photo management. This project uses the **LFW benchmark dataset** — a collection of real-world face photographs — to train a CNN that identifies individuals. The model handles the challenge of **limited training data** through data augmentation, batch normalization, and learning rate scheduling.
+Face recognition is one of the most important applications of computer vision, widely used in security systems, authentication, surveillance, and digital photo management. This project uses the **Labeled Faces in the Wild (LFW)** benchmark dataset to train a custom **Convolutional Neural Network (CNN)** capable of recognizing seven public figures. The model employs **Batch Normalization, Dropout, Data Augmentation, and Learning Rate Scheduling** to improve classification performance.
 
 ---
 
-## 📊 Dataset
+# 📊 Dataset
 
 | Property | Detail |
-|---|---|
-| **Source** | [LFW – Labeled Faces in the Wild](http://vis-www.cs.umass.edu/lfw/) (loaded via `sklearn.datasets.fetch_lfw_people`) |
+|----------|--------|
+| **Source** | http://vis-www.cs.umass.edu/lfw/ |
+| **Dataset Loader** | `sklearn.datasets.fetch_lfw_people` |
 | **Total Images** | 1,288 |
-| **Image Size** | 50 × 37 pixels (grayscale) |
-| **Filter** | Minimum 70 images per person |
-| **Classes** | 7 individuals |
-| **Train/Test Split** | 80/20 (stratified) |
+| **Image Size** | 50 × 37 Pixels (Grayscale) |
+| **Minimum Images per Person** | 70 |
+| **Classes** | 7 Individuals |
+| **Train/Test Split** | 80:20 (Stratified) |
 
-### People in Dataset
+## Individuals Included
 
 | Person | Description |
-|---|---|
+|----------|-------------|
 | Ariel Sharon | Former Prime Minister of Israel |
 | Colin Powell | Former U.S. Secretary of State |
 | Donald Rumsfeld | Former U.S. Secretary of Defense |
@@ -56,143 +58,162 @@ Face recognition is a fundamental task in computer vision with applications in s
 | Hugo Chávez | Former President of Venezuela |
 | Tony Blair | Former Prime Minister of the United Kingdom |
 
-> The dataset is imbalanced — George W. Bush has significantly more images than others.
+> **Note:** The dataset is imbalanced, with George W. Bush having the highest number of images.
 
 ---
 
-## 🛠️ Project Workflow
+# 🛠️ Project Workflow
 
-```
+```text
 1. Environment Setup
-   └─ Install TensorFlow, Matplotlib, NumPy, Scikit-learn, Seaborn
+   └── Install TensorFlow, NumPy, Matplotlib, Scikit-learn and Seaborn
 
-2. Data Loading
-   └─ Fetch LFW dataset via sklearn (min_faces_per_person=70, resize=0.4)
+2. Dataset Loading
+   └── Load the LFW dataset using sklearn.datasets.fetch_lfw_people
 
 3. Data Exploration
-   ├─ Inspect dataset dimensions and class count
-   ├─ Count images per person
-   └─ Visualize sample faces from each individual
+   ├── Inspect dataset dimensions
+   ├── Check class distribution
+   └── Visualize sample face images
 
-4. Preprocessing
-   ├─ Pixels already normalized to [0, 1] by sklearn
-   ├─ Reshape to (50, 37, 1) for grayscale CNN input
-   └─ Stratified train/test split (80/20)
+4. Data Preprocessing
+   ├── Reshape images for CNN input
+   ├── Normalize pixel values
+   ├── Apply data augmentation
+   └── Split dataset into training and testing sets
 
 5. Model Building
-   └─ Design a 3-block CNN with BatchNorm, Dropout & Dense head
+   └── Design a CNN with Batch Normalization and Dropout
 
-6. Data Augmentation & Training
-   ├─ Augmentation: rotation (±10°), shift (10%), flip, zoom (10%)
-   ├─ Compile with Adam + sparse categorical cross-entropy
-   ├─ ReduceLROnPlateau (factor=0.5, patience=8)
-   └─ EarlyStopping (patience=20, restore best weights)
+6. Model Training
+   ├── Train using Adam optimizer
+   ├── Apply ReduceLROnPlateau
+   └── Apply EarlyStopping
 
-7. Evaluation
-   ├─ Test accuracy and loss
-   ├─ Training vs Validation accuracy/loss curves
-   ├─ Prediction visualization (correct = green, wrong = red)
-   ├─ Classification report (Precision, Recall, F1 per person)
-   └─ Confusion matrix heatmap
+7. Model Evaluation
+   ├── Test Accuracy
+   ├── Test Loss
+   ├── Classification Report
+   ├── Confusion Matrix
+   └── Prediction Visualization
 ```
 
 ---
 
-## 🏗️ Model Architecture
+# 🏗️ Model Architecture
 
-A custom **Sequential CNN** with 3 convolutional blocks:
+A custom **Sequential CNN** consisting of three convolutional blocks.
 
-| Block | Layers | Filters | Details |
-|---|---|---|---|
-| **Block 1** | Conv2D + BatchNorm + MaxPool + Dropout | 32 | 3×3 kernel, same padding, 25% dropout |
-| **Block 2** | Conv2D + BatchNorm + MaxPool + Dropout | 64 | 3×3 kernel, same padding, 25% dropout |
-| **Block 3** | Conv2D + BatchNorm + MaxPool + Dropout | 128 | 3×3 kernel, same padding, 25% dropout |
-| **Head** | Flatten → Dense → Dropout → Softmax | — | 7-class output layer |
+| Block | Layers | Filters | Description |
+|--------|---------|---------|-------------|
+| **Block 1** | Conv2D → BatchNorm → MaxPooling → Dropout | 32 | Low-level feature extraction |
+| **Block 2** | Conv2D → BatchNorm → MaxPooling → Dropout | 64 | Intermediate feature extraction |
+| **Block 3** | Conv2D → BatchNorm → MaxPooling → Dropout | 128 | High-level feature extraction |
+| **Output Head** | Flatten → Dense → Dropout → Softmax | — | 7-Class Face Classification |
 
-### Training Configuration
+## Training Configuration
 
 | Parameter | Value |
-|---|---|
-| Input Shape | 50 × 37 × 1 (grayscale) |
-| Optimizer | Adam |
-| Loss Function | Sparse Categorical Cross-Entropy |
-| LR Scheduler | ReduceLROnPlateau (min LR = 1e-6) |
-| Early Stopping | Patience = 20, monitors val_accuracy |
-| Data Augmentation | Rotation, shift, horizontal flip, zoom |
+|-----------|-------|
+| **Input Shape** | 50 × 37 × 1 |
+| **Optimizer** | Adam |
+| **Loss Function** | Sparse Categorical Cross-Entropy |
+| **Learning Rate Scheduler** | ReduceLROnPlateau |
+| **Early Stopping** | Patience = 20 |
+| **Data Augmentation** | Rotation, Shift, Horizontal Flip, Zoom |
 
 ---
 
-## 📈 Results
+# 📈 Results
 
-The model is evaluated on the **stratified test set** using:
+The CNN model is evaluated using the following performance metrics:
 
 | Metric | Description |
-|---|---|
-| **Test Accuracy** | Overall classification accuracy on unseen faces |
-| **Test Loss** | Sparse categorical cross-entropy loss on test set |
-| **Precision** | Per-person ratio of true positives to predicted positives |
-| **Recall** | Per-person ratio of true positives to actual positives |
-| **F1-Score** | Per-person harmonic mean of Precision and Recall |
-| **Confusion Matrix** | 7×7 heatmap of predicted vs actual identities |
+|--------|-------------|
+| **Test Accuracy** | Overall classification accuracy |
+| **Test Loss** | Sparse categorical cross-entropy loss |
+| **Precision** | Per-class prediction accuracy |
+| **Recall** | Ability to correctly identify each individual |
+| **F1-Score** | Balance between Precision and Recall |
+| **Confusion Matrix** | Visualization of predicted vs actual identities |
 
-Additional visualizations:
-- 📉 Training vs Validation **Accuracy** curve
-- 📉 Training vs Validation **Loss** curve
-- 🖼️ Predicted vs Actual labels on test faces (color-coded: green ✓ / red ✗)
+## Additional Visualizations
 
-> Detailed results, curves, and confusion matrix are available inside the Jupyter Notebook.
+- 📈 Training Accuracy vs Validation Accuracy
+- 📉 Training Loss vs Validation Loss
+- 🖼️ Predicted vs Actual Face Recognition Results
+- 📊 Confusion Matrix Heatmap
+
+> Complete evaluation results and visualizations are available in the Jupyter Notebook.
 
 ---
 
-## 🧰 Tech Stack
+# 🧰 Tech Stack
 
 | Tool / Library | Purpose |
-|---|---|
-| **Python 3** | Programming language |
-| **TensorFlow / Keras** | Deep learning framework for CNN |
-| **Scikit-learn** | LFW dataset loading, train-test split, metrics |
-| **NumPy** | Numerical computing |
-| **Matplotlib** | Plotting training curves and sample faces |
-| **Seaborn** | Confusion matrix heatmap |
-| **Jupyter Notebook** | Interactive development environment |
+|---------------|---------|
+| Python 3 | Programming Language |
+| TensorFlow / Keras | Deep Learning Framework |
+| Scikit-learn | Dataset Loading, Model Evaluation |
+| NumPy | Numerical Computing |
+| Matplotlib | Data Visualization |
+| Seaborn | Confusion Matrix Visualization |
+| Jupyter Notebook | Development Environment |
 
 ---
 
-## 🚀 Getting Started
+# 🚀 Getting Started
 
-### Prerequisites
+## Prerequisites
 
-- Python ≥ 3.8
-- pip / conda package manager
+- Python 3.8 or later
+- pip or conda
 
-### Installation
+## Installation
 
 ```bash
-# 1. Clone the repository
+# Clone the repository
 git clone <repository-url>
+
+# Open the project directory
 cd "LFW face recognition"
 
-# 2. Install dependencies
+# Install required packages
 pip install tensorflow matplotlib numpy scipy scikit-learn seaborn
 
-# 3. Launch the notebook
-jupyter notebook "LFW AKSHAT GARG 23BCE10641.ipynb"
+# Launch Jupyter Notebook
+jupyter notebook "LFW.ipynb"
 ```
 
-> **Note:** The LFW dataset is downloaded automatically by scikit-learn on first run (~200 MB). No Kaggle account needed.
+> **Note:** The LFW dataset is downloaded automatically by **scikit-learn** during the first execution. No Kaggle account is required.
 
 ---
 
-## 📁 Project Structure
+# 📁 Project Structure
 
-```
+```text
 LFW face recognition/
-├── LFW AKSHAT GARG 23BCE10641.ipynb   # Main notebook (full pipeline)
-└── README.md                          # Project documentation
+│
+├── LFW.ipynb
+└── README.md
 ```
 
 ---
 
-<p align="center">
-  <i>Built with ❤️ using Python & TensorFlow</i>
-</p>
+# 👤 Author
+
+| Field | Detail |
+|--------|--------|
+| **Name** | Avnish Singh |
+| **Registration Number** | 23BCE11090 |
+| **Application Number** | IN26011337 |
+| **Batch Number** | 1A |
+| **Email** | avnish.23bce11090@vitbhopal.ac.in |
+
+---
+
+<div align="center">
+
+### Built using Python & TensorFlow
+
+</div>

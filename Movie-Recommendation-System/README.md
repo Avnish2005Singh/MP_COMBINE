@@ -1,103 +1,121 @@
 # 🎬 Movie Recommendation System
 
-**Name:** Akshat Garg  
+**Name:** Avnish Singh
 
-**Registration Number:** 23BCE10641
+**Registration Number:** 23BCE11090
 
-**Application Number:** IN26011052
+**Application Number:** IN26011337
 
 **Batch Number:** 1A
 
-**Email ID:** akshat.23bce10641@vitbhopal.ac.in 
+**Email ID:** avnish.23bce11090@vitbhopal.ac.in
 
-A web-based Movie Recommendation System built using **Python**, **Flask**, **Pandas**, and **Scikit-learn**. The application recommends similar movies based on genre similarity using **TF-IDF Vectorization** and **Cosine Similarity**.
-
-## 📌 Project Overview
-
-The Movie Recommendation System helps users discover movies similar to their selected movie. It uses a content-based recommendation approach by analyzing movie genres and calculating similarity scores between movies.
-
-The project features a clean web interface built with Flask and can be deployed online using Render.
+A web-based **Movie Recommendation System** built using **Python**, **Flask**, **Pandas**, and **Scikit-learn**. The application recommends similar movies based on genre similarity using **TF-IDF Vectorization** and **Cosine Similarity**.
 
 ---
 
-## 🚀 Features
+# 📋 Table of Contents
 
-* Movie recommendation based on content similarity
-* User-friendly web interface
-* Fast recommendation generation
-* Content-Based Filtering
-* Flask web application
-* Ready for deployment on Render
-
----
-
-## 🛠️ Tech Stack
-
-* Python 3
-* Flask
-* Pandas
-* NumPy
-* Scikit-learn
-* HTML5
-* CSS3
-* Gunicorn
-* Render
+- [Overview](#overview)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Installation](#installation)
+- [Running the Application](#running-the-application)
+- [Recommendation Algorithm](#recommendation-algorithm)
+- [Dataset](#dataset)
+- [Future Improvements](#future-improvements)
+- [Author](#author)
 
 ---
 
-## 📂 Project Structure
+# 📌 Overview
+
+The **Movie Recommendation System** helps users discover movies similar to their selected movie using a **Content-Based Filtering** approach. It analyzes movie genres by converting them into numerical vectors using **TF-IDF Vectorization** and computes similarity scores using **Cosine Similarity**.
+
+The project provides a simple and user-friendly web interface built with **Flask**, allowing users to receive movie recommendations instantly.
+
+---
+
+# 🚀 Features
+
+- 🎥 Content-based movie recommendations
+- 🔍 Fast recommendation generation
+- 🌐 User-friendly Flask web interface
+- 📊 TF-IDF Vectorization
+- 📈 Cosine Similarity-based recommendations
+- 🖥️ Simple and responsive UI
+- ⚡ Lightweight and easy to run locally
+
+---
+
+# 🛠️ Tech Stack
+
+| Tool / Library | Purpose |
+|---------------|---------|
+| **Python 3** | Programming Language |
+| **Flask** | Backend Web Framework |
+| **Pandas** | Data Processing |
+| **NumPy** | Numerical Computing |
+| **Scikit-learn** | TF-IDF & Cosine Similarity |
+| **HTML5** | Frontend Structure |
+| **CSS3** | Styling |
+
+---
+
+# 📂 Project Structure
 
 ```text
 Movie-Recommendation-System/
-│── app.py
-│── recommender.py
-│── movies.csv
-│── requirements.txt
-│── Procfile
-│── README.md
-│── templates/
-│     └── index.html
-│── static/
-│     └── style.css
+│
+├── app.py
+├── recommender.py
+├── movies.csv
+├── requirements.txt
+├── README.md
+├── templates/
+│   └── index.html
+└── static/
+    └── style.css
 ```
 
 ---
 
-## ⚙️ Installation
+# ⚙️ Installation
 
-Clone the repository:
+## Clone the Repository
 
 ```bash
-git clone https://github.com/AkshatGarg2005/Movie-Recommendation-System
+git clone <repository-url>
 ```
 
-Navigate to the project folder:
+## Navigate to the Project Folder
 
 ```bash
 cd Movie-Recommendation-System
 ```
 
-Create a virtual environment:
+## Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate the virtual environment.
+## Activate the Virtual Environment
 
-**Windows**
+### Windows
 
 ```bash
 venv\Scripts\activate
 ```
 
-**Linux/macOS**
+### Linux/macOS
 
 ```bash
 source venv/bin/activate
 ```
 
-Install the required packages:
+## Install Required Packages
 
 ```bash
 pip install -r requirements.txt
@@ -105,79 +123,58 @@ pip install -r requirements.txt
 
 ---
 
-## ▶️ Running the Application
 
-Start the Flask server:
+# 🧠 Recommendation Algorithm
 
-```bash
-python app.py
-```
+The system uses **Content-Based Filtering**.
 
-Open your browser and visit:
-
-```text
-http://127.0.0.1:5000
-```
-
----
-
-## 🧠 Recommendation Algorithm
-
-This project uses **Content-Based Filtering**.
-
-### Workflow
+## Workflow
 
 1. Load the movie dataset.
 2. Extract movie genres.
 3. Convert genres into TF-IDF vectors.
-4. Compute cosine similarity between movies.
-5. Recommend the top five most similar movies.
+4. Compute cosine similarity between all movies.
+5. Recommend the five most similar movies.
 
 ---
 
-## 📊 Dataset
+# 📊 Dataset
 
-The project uses the **MovieLens Latest Small Dataset** provided by GroupLens Research.
-
-Dataset includes:
-
-* Movie titles
-* Genres
-* Ratings
+| Property | Detail |
+|----------|--------|
+| **Dataset** | MovieLens Latest Small Dataset |
+| **Source** | GroupLens Research |
+| **Contains** | Movie Titles, Genres, Ratings |
 
 ---
 
-## 🌐 Deployment
+# 📈 Future Improvements
 
-This application can be deployed on **Render** using:
-
-* **Build Command**
-
-```text
-pip install -r requirements.txt
-```
-
-* **Start Command**
-
-```text
-gunicorn app:app
-```
+- 🎬 Movie posters
+- 🔍 Search autocomplete
+- 🌐 TMDb API integration
+- 👤 User authentication
+- 🤖 Personalized recommendations
+- ⭐ Rating prediction
+- 📱 Fully responsive UI
+- 🌙 Dark mode support
 
 ---
 
-## 📈 Future Improvements
+# 👤 Author
 
-* Movie posters
-* Search autocomplete
-* TMDb API integration
-* User authentication
-* Personalized recommendations
-* Rating prediction
-* Responsive UI
-* Dark mode
+| Field | Detail |
+|--------|--------|
+| **Name** | Avnish Singh |
+| **Registration Number** | 23BCE11090 |
+| **Application Number** | IN26011337 |
+| **Batch Number** | 1A |
+| **Email** | avnish.23bce11090@vitbhopal.ac.in |
 
 ---
 
-## 📄 License
+<div align="center">
 
-This project is developed for educational and learning purposes.
+### 🎬 Built using Python, Flask & Scikit-learn
+
+</div>

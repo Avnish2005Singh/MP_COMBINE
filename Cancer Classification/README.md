@@ -1,20 +1,20 @@
 # 🧠 Brain Tumor Classification using CNN — MRI Images
 
-**Name:** Akshat Garg  
+**Name:** Avnish Singh
 
-**Registration Number:** 23BCE10641
+**Registration Number:** 23BCE11090
 
-**Application Number:** IN26011052
+**Application Number:** IN26011337
 
 **Batch Number:** 1A
 
-**Email ID:** akshat.23bce10641@vitbhopal.ac.in 
+**Email ID:** avnish.23bce11090@vitbhopal.ac.in
 
 A deep learning project that classifies brain MRI scans into **4 categories** — Glioma, Meningioma, No Tumor, and Pituitary — using a custom **Convolutional Neural Network (CNN)** built with TensorFlow/Keras, targeting **90%+ accuracy**.
 
 ---
 
-## 📋 Table of Contents
+# 📋 Table of Contents
 
 - [Overview](#overview)
 - [Dataset](#dataset)
@@ -24,177 +24,182 @@ A deep learning project that classifies brain MRI scans into **4 categories** �
 - [Tech Stack](#tech-stack)
 - [Getting Started](#getting-started)
 - [Project Structure](#project-structure)
+- [Author](#author)
 
 ---
 
-## 🔍 Overview
+# 🔍 Overview
 
-Brain tumors are one of the most critical conditions requiring early and accurate diagnosis. This project leverages **deep learning** to automate the classification of brain MRI images into four distinct categories. A custom CNN architecture with data augmentation, batch normalization, and learning rate scheduling is used to achieve high classification accuracy on unseen test data.
+Brain tumors are one of the most critical conditions requiring early and accurate diagnosis. This project leverages **deep learning** to automatically classify brain MRI images into four categories: **Glioma, Meningioma, No Tumor, and Pituitary**. A custom CNN architecture with data augmentation, batch normalization, dropout, and learning-rate scheduling is used to achieve high classification accuracy on unseen MRI images.
 
 ---
 
-## 📊 Dataset
+# 📊 Dataset
 
 | Property | Detail |
-|---|---|
-| **Source** | [Brain Tumor MRI Dataset – Kaggle](https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset) |
+|----------|--------|
+| **Source** | https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset |
 | **Training Images** | ~5,600 |
 | **Testing Images** | ~1,600 |
-| **Image Type** | Grayscale MRI scans |
-| **Input Size** | Resized to 64×64 pixels |
+| **Image Type** | Grayscale MRI Scans |
+| **Input Size** | 64 × 64 Pixels |
 | **Classes** | 4 |
 
-### Classes
+## Classes
 
 | Class | Description |
-|---|---|
+|--------|-------------|
 | **Glioma** | Tumor arising from glial cells |
 | **Meningioma** | Tumor arising from the meninges |
-| **No Tumor** | Healthy brain MRI (no tumor present) |
+| **No Tumor** | Healthy brain MRI |
 | **Pituitary** | Tumor in the pituitary gland |
 
 ---
 
-## 🛠️ Project Workflow
+# 🛠️ Project Workflow
 
-```
+```text
 1. Environment Setup
-   └─ Install TensorFlow, Matplotlib, NumPy, Scikit-learn, Seaborn
+   └── Install TensorFlow, NumPy, Matplotlib, Scikit-learn, Seaborn
 
 2. Dataset Acquisition
-   └─ Download Brain Tumor MRI Dataset from Kaggle via opendatasets
+   └── Download Brain Tumor MRI Dataset using OpenDatasets
 
 3. Data Exploration
-   ├─ Inspect folder structure and per-class image counts
-   └─ Visualize sample MRI images from each category
+   ├── Inspect folder structure
+   ├── Count images per class
+   └── Display sample MRI images
 
 4. Data Preprocessing
-   ├─ Resize all images to 64×64 (grayscale)
-   ├─ Apply data augmentation on training set
-   │   ├─ Rotation (±10°)
-   │   ├─ Width/Height shift (5%)
-   │   ├─ Horizontal flip
-   │   └─ Zoom (5%)
-   └─ Rescale pixel values to [0, 1]
+   ├── Resize images to 64×64
+   ├── Normalize pixel values
+   ├── Apply data augmentation
+   └── Prepare training and testing datasets
 
 5. Model Building
-   └─ Design a 3-block CNN with BatchNorm, Dropout & GlobalAveragePooling
+   └── Construct a CNN with Batch Normalization, Dropout and Global Average Pooling
 
 6. Model Training
-   ├─ Train for up to 40 epochs
-   ├─ ReduceLROnPlateau callback (factor=0.5, patience=4)
-   └─ EarlyStopping callback (patience=12, restore best weights)
+   ├── Train up to 40 epochs
+   ├── ReduceLROnPlateau
+   └── EarlyStopping
 
-7. Evaluation
-   ├─ Test accuracy and loss
-   ├─ Prediction visualization on test samples
-   ├─ Classification report (Precision, Recall, F1 per class)
-   └─ Confusion matrix heatmap
+7. Model Evaluation
+   ├── Test Accuracy
+   ├── Test Loss
+   ├── Classification Report
+   ├── Confusion Matrix
+   └── Prediction Visualization
 ```
 
 ---
 
-## 🏗️ Model Architecture
+# 🏗️ Model Architecture
 
-A custom **Sequential CNN** with 3 convolutional blocks:
+A custom **Sequential CNN** consisting of three convolutional blocks.
 
-| Block | Layers | Filters | Details |
-|---|---|---|---|
-| **Block 1** | 2 × Conv2D + BatchNorm + MaxPool + Dropout | 32 | 3×3 kernel, same padding, 25% dropout |
-| **Block 2** | 2 × Conv2D + BatchNorm + MaxPool + Dropout | 64 | 3×3 kernel, same padding, 25% dropout |
-| **Block 3** | 2 × Conv2D + BatchNorm + MaxPool + Dropout | 128 | 3×3 kernel, same padding, 25% dropout |
-| **Head** | GlobalAveragePooling2D → Dense → Softmax | — | Reduces parameters vs. Flatten |
+| Block | Layers | Filters | Description |
+|--------|---------|---------|-------------|
+| **Block 1** | Conv2D → Conv2D → BatchNorm → MaxPool → Dropout | 32 | Feature extraction |
+| **Block 2** | Conv2D → Conv2D → BatchNorm → MaxPool → Dropout | 64 | Deeper feature extraction |
+| **Block 3** | Conv2D → Conv2D → BatchNorm → MaxPool → Dropout | 128 | High-level feature extraction |
+| **Output Head** | GlobalAveragePooling2D → Dense → Softmax | — | Multi-class classification |
 
-### Training Configuration
+## Training Configuration
 
 | Parameter | Value |
-|---|---|
-| Input Shape | 64 × 64 × 1 (grayscale) |
-| Optimizer | Adam |
-| Loss Function | Categorical Cross-Entropy |
-| Max Epochs | 40 |
-| LR Scheduler | ReduceLROnPlateau (min LR = 1e-6) |
-| Early Stopping | Patience = 12, monitors val_accuracy |
+|-----------|-------|
+| **Input Shape** | 64 × 64 × 1 |
+| **Optimizer** | Adam |
+| **Loss Function** | Categorical Cross-Entropy |
+| **Maximum Epochs** | 40 |
+| **Learning Rate Scheduler** | ReduceLROnPlateau |
+| **Early Stopping** | Patience = 12 |
 
 ---
 
-## 📈 Results
+# 📈 Results
 
-The model is evaluated on the **test set** using:
+The CNN model is evaluated using the following performance metrics:
 
 | Metric | Description |
-|---|---|
-| **Test Accuracy** | Overall classification accuracy on unseen data |
-| **Test Loss** | Categorical cross-entropy loss on test set |
-| **Precision** | Per-class ratio of true positives to predicted positives |
-| **Recall** | Per-class ratio of true positives to actual positives |
-| **F1-Score** | Per-class harmonic mean of Precision and Recall |
-| **Confusion Matrix** | Visual heatmap of predicted vs actual class labels |
+|--------|-------------|
+| **Test Accuracy** | Overall prediction accuracy |
+| **Test Loss** | Cross-entropy loss |
+| **Precision** | Positive prediction accuracy |
+| **Recall** | Ability to detect positive samples |
+| **F1-Score** | Balance between Precision and Recall |
+| **Confusion Matrix** | Visualization of predicted vs actual classes |
 
-Additional visualizations:
-- 📉 Training vs Validation **Accuracy** curve
-- 📉 Training vs Validation **Loss** curve
-- 🖼️ Predicted vs Actual labels on sample MRI images
+### Additional Visualizations
 
-> Detailed results, curves, and confusion matrix are available inside the Jupyter Notebook.
+- 📈 Training Accuracy vs Validation Accuracy
+- 📉 Training Loss vs Validation Loss
+- 🖼️ Predicted vs Actual MRI Images
+- 📊 Confusion Matrix Heatmap
+
+> Complete results and visualizations are available in the Jupyter Notebook.
 
 ---
 
-## 🧰 Tech Stack
+# 🧰 Tech Stack
 
 | Tool / Library | Purpose |
-|---|---|
-| **Python 3** | Programming language |
-| **TensorFlow / Keras** | Deep learning framework for CNN |
-| **NumPy** | Numerical computing |
-| **Matplotlib** | Plotting training curves and sample images |
-| **Seaborn** | Confusion matrix heatmap |
-| **Scikit-learn** | Classification report and confusion matrix |
-| **Pillow (PIL)** | Image loading and inspection |
-| **OpenDatasets** | Kaggle dataset download |
-| **Jupyter Notebook** | Interactive development environment |
+|---------------|---------|
+| Python 3 | Programming Language |
+| TensorFlow / Keras | Deep Learning Framework |
+| NumPy | Numerical Computing |
+| Matplotlib | Data Visualization |
+| Seaborn | Confusion Matrix Visualization |
+| Scikit-learn | Evaluation Metrics |
+| Pillow (PIL) | Image Processing |
+| OpenDatasets | Dataset Download |
+| Jupyter Notebook | Development Environment |
 
 ---
 
-## 🚀 Getting Started
+# 🚀 Getting Started
 
-### Prerequisites
+## Prerequisites
 
-- Python ≥ 3.8
-- pip / conda package manager
-- Kaggle account (for dataset download)
+- Python 3.8 or later
+- pip or conda
+- Kaggle account
 
-### Installation
+## Installation
 
 ```bash
-# 1. Clone the repository
+# Clone the repository
 git clone <repository-url>
+
+# Enter the project directory
 cd "Cancer Classification"
 
-# 2. Install dependencies
+# Install required packages
 pip install tensorflow matplotlib numpy scipy scikit-learn seaborn opendatasets
 
-# 3. Launch the notebook
-jupyter notebook "Cancer Classification AKSHAT GARG 23BCE10641.ipynb"
+# Launch Jupyter Notebook
+jupyter notebook "Cancer Classification.ipynb"
 ```
 
-> **Note:** The notebook downloads the dataset automatically using `opendatasets`. You will be prompted for your Kaggle username and API key on first run.
+> **Note:** The notebook downloads the dataset automatically using **OpenDatasets**. During the first execution, provide your Kaggle username and API key when prompted.
 
 ---
 
-## 📁 Project Structure
+# 📁 Project Structure
 
-```
+```text
 Cancer Classification/
-├── Cancer Classification AKSHAT GARG 23BCE10641.ipynb   # Main notebook
-├── README.md                                             # Project documentation
-└── brain-tumor-mri-dataset/                              # MRI image dataset
-    ├── Training/                                         # ~5,600 training images
+│
+├── Cancer Classification.ipynb
+├── README.md
+└── brain-tumor-mri-dataset/
+    ├── Training/
     │   ├── glioma/
     │   ├── meningioma/
     │   ├── notumor/
     │   └── pituitary/
-    └── Testing/                                          # ~1,600 test images
+    └── Testing/
         ├── glioma/
         ├── meningioma/
         ├── notumor/
@@ -203,6 +208,20 @@ Cancer Classification/
 
 ---
 
-<p align="center">
-  <i>Built with ❤️ using Python & TensorFlow</i>
-</p>
+# 👤 Author
+
+| Field | Detail |
+|--------|--------|
+| **Name** | Avnish Singh |
+| **Registration Number** | 23BCE11090 |
+| **Application Number** | IN26011337 |
+| **Batch Number** | 1A |
+| **Email** | avnish.23bce11090@vitbhopal.ac.in |
+
+---
+
+<div align="center">
+
+### Built using Python & TensorFlow
+
+</div>

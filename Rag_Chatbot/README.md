@@ -1,166 +1,263 @@
-# Amazon Quarterly Report RAG Chatbot
+# 📄 Amazon Quarterly Report RAG Chatbot
 
-**Author:** Akshat Garg  
+**Author:** Avnish Singh
 
-**Registration Number:** 23BCE10641 
+**Registration Number:** 23BCE11090
 
-**Application Number:** IN26011052
+**Application Number:** IN26011337
 
 **Batch Number:** 1A
 
-**Email ID:** akshat.23bce10641@vitbhopal.ac.in  
+**Email ID:** avnish.23bce11090@vitbhopal.ac.in
 
-A retrieval-augmented generation (RAG) chatbot that answers questions about
-Amazon's quarterly report (10-Q), grounded in the actual filing text — with
-citations back to the source excerpts it used.
+A **Retrieval-Augmented Generation (RAG)** chatbot that answers questions about Amazon's quarterly (10-Q) report using the actual filing text. The chatbot retrieves the most relevant report sections through **vector similarity search** and generates grounded responses with source citations using **Google Gemini**.
 
-**Stack:** FastAPI · sentence-transformers (local embeddings) · FAISS (vector
-search) · Gemini (Google AI) for answer generation · vanilla JS chat UI.
+**Tech Stack:** FastAPI · Sentence Transformers · FAISS · Google Gemini · HTML · CSS · JavaScript
 
+---
+
+# 📋 Table of Contents
+
+- [Overview](#overview)
+- [Architecture](#architecture)
+- [Project Structure](#project-structure)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Installation](#installation)
+- [Running the Application](#running-the-application)
+- [Using Your Own Documents](#using-your-own-documents)
+- [API Reference](#api-reference)
+- [Customization](#customization)
+- [Disclaimer](#disclaimer)
+- [Author](#author)
+
+---
+
+# 📌 Overview
+
+This project implements a **Retrieval-Augmented Generation (RAG)** pipeline for answering questions about Amazon's quarterly financial reports.
+
+Instead of relying only on a Large Language Model (LLM), the chatbot first retrieves the most relevant report excerpts using **Sentence Transformers** and **FAISS**. These retrieved passages are then provided as context to **Google Gemini**, enabling accurate, grounded, and source-backed responses.
+
+---
+
+# 🏗️ Architecture
+
+```text
+User Question
+      │
+      ▼
+Sentence Transformer Embedding
+      │
+      ▼
+FAISS Vector Search
+      │
+      ▼
+Top-K Relevant Report Chunks
+      │
+      ▼
+Google Gemini
+      │
+      ▼
+Grounded Answer + Source Citations
 ```
-User question
-   │
-   ▼
-Embed query (MiniLM) ──► FAISS similarity search ──► top-k report excerpts
-   │                                                        │
-   └───────────────────────► Gemini (with excerpts as context) ──► grounded answer
-```
 
-## Project layout
+---
 
-```
+# 📂 Project Structure
+
+```text
 amazon-rag-chatbot/
+│
 ├── app/
-│   ├── config.py      # all settings, env-var driven
-│   ├── ingest.py       # download/parse report → chunk → embed → FAISS index
-│   ├── rag.py          # retrieval + Gemini call
-│   └── main.py         # FastAPI app (serves API + chat UI)
-├── static/              # chat UI (HTML/CSS/JS)
+│   ├── config.py
+│   ├── ingest.py
+│   ├── rag.py
+│   └── main.py
+│
+├── static/
+│
 ├── data/
-│   ├── source/          # drop a local PDF here if not using a URL
-│   └── index/           # generated FAISS index + chunks (gitignored)
+│   ├── source/
+│   └── index/
+│
 ├── requirements.txt
-├── render.yaml           # Render Blueprint (one-click infra-as-code deploy)
-└── .env.example
+├── .env.example
+└── README.md
 ```
 
-## 1. Local setup
+---
+
+# ✨ Features
+
+- 📄 Retrieval-Augmented Generation (RAG)
+- 🔍 Semantic document search using FAISS
+- 🤖 Google Gemini for answer generation
+- 📚 Source citations included with every answer
+- ⚡ FastAPI backend
+- 💬 Interactive chat interface
+- 📑 Automatic PDF parsing and indexing
+- 🔄 Re-indexing support for new documents
+
+---
+
+# 🛠️ Tech Stack
+
+| Tool / Library | Purpose |
+|---------------|---------|
+| **Python 3** | Programming Language |
+| **FastAPI** | Backend Framework |
+| **Sentence Transformers** | Local Text Embeddings |
+| **FAISS** | Vector Database / Similarity Search |
+| **Google Gemini** | Large Language Model |
+| **HTML, CSS, JavaScript** | Frontend |
+| **PyPDF / PDF Parser** | Document Processing |
+
+---
+
+# ⚙️ Installation
+
+## Clone the Repository
+
+```bash
+git clone <repository-url>
+```
+
+## Navigate to the Project Folder
 
 ```bash
 cd amazon-rag-chatbot
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-
-cp .env.example .env
-# edit .env and set GEMINI_API_KEY=AIza...
 ```
 
-Build the index (downloads the default Amazon 10-Q filing, chunks it, and
-embeds it — takes ~1-2 minutes the first time while the embedding model
-downloads):
+## Create a Virtual Environment
+
+### Windows
+
+```bash
+python -m venv .venv
+
+.venv\Scripts\activate
+```
+
+### Linux/macOS
+
+```bash
+python -m venv .venv
+
+source .venv/bin/activate
+```
+
+## Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+## Configure Environment Variables
+
+Create a `.env` file and add your Google Gemini API key:
+
+```text
+GEMINI_API_KEY=YOUR_API_KEY
+```
+
+---
+
+# ▶️ Running the Application
+
+## Step 1 — Build the Vector Index
 
 ```bash
 python -m app.ingest
 ```
 
-Run the server:
+## Step 2 — Start the FastAPI Server
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
-Open **http://localhost:8000** and start asking questions, e.g.:
-- "What were total net sales this quarter and how does that compare to last year?"
-- "How did the AWS segment perform?"
-- "What risk factors does the filing mention?"
-- "Summarize the cash flow from operating activities."
+Open your browser:
 
-## 2. Using your own PDF instead
+```text
+http://localhost:8000
+```
 
-You have two options — no code changes needed either way:
+Example questions:
 
-**Option A — point at any PDF/HTML URL:**
+- What were Amazon's total net sales this quarter?
+- How did AWS perform?
+- What risks are mentioned in the report?
+- Summarize operating cash flow.
+
+---
+
+# 📄 Using Your Own Documents
+
+The chatbot can also work with custom PDF reports.
+
+### Option 1 — Use a PDF URL
+
 ```bash
-export SOURCE_URL="https://example.com/some-quarterly-report.pdf"
-export SOURCE_LABEL="Company X Q2 2026 10-Q"
+export SOURCE_URL="https://example.com/report.pdf"
+
 python -m app.ingest --force
 ```
 
-**Option B — use a local file:**
+### Option 2 — Use a Local PDF
+
 ```bash
-# put your file at data/source/my_report.pdf, then:
 export LOCAL_SOURCE_PATH="data/source/my_report.pdf"
+
 python -m app.ingest --force
 ```
 
-The default source is Amazon's Form 10-Q for the quarter ended March 31,
-2026, as filed with the SEC:
-`https://www.sec.gov/Archives/edgar/data/0001018724/000101872426000014/amzn-20260331.htm`
+---
 
-You can also just `POST /api/reindex` on a running server to rebuild without
-restarting (handy after changing `SOURCE_URL`) — consider putting this
-endpoint behind auth before exposing it publicly.
+# 📡 API Reference
 
-## 3. Deploying to Render
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/` | GET | Chat Interface |
+| `/api/health` | GET | Health Check |
+| `/api/chat` | POST | Chat with the RAG system |
+| `/api/reindex` | POST | Rebuild the vector index |
 
-### Option A — Blueprint (recommended, one click)
+---
 
-1. Push this project to a GitHub repo.
-2. In Render: **New +** → **Blueprint** → connect the repo. Render will read
-   `render.yaml` and provision the web service automatically.
-3. When prompted, set the secret env var **`GEMINI_API_KEY`** (get one at
-   https://aistudio.google.com/apikey).
-4. Deploy. Render will run `pip install -r requirements.txt && python -m app.ingest`
-   as the build step (this downloads the filing and builds the FAISS index),
-   then start the server with `uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
-5. Once live, visit the service URL — the chat UI is served at `/`.
+# ⚙️ Customization
 
-### Option B — Manual web service
+You can easily customize the chatbot by modifying:
 
-1. **New +** → **Web Service** → connect your repo.
-2. Runtime: **Python 3**
-3. Build Command: `pip install -r requirements.txt && python -m app.ingest`
-4. Start Command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-5. Add environment variable `GEMINI_API_KEY` (and optionally `SOURCE_URL`,
-   `SOURCE_LABEL`, etc. — see `.env.example`).
-6. Health check path: `/api/health`
+- Chunk Size
+- Chunk Overlap
+- Retrieval Top-K
+- Gemini Model
+- System Prompt
+- Document Source
 
-### A note on instance size
+---
 
-`sentence-transformers` pulls in PyTorch, which is comfortably fine on
-Render's **Standard** plan (2 GB RAM) but can be tight on the free/Starter
-tier (512 MB). If you want to run on the smallest tier, either:
-- upgrade to Standard for reliability, or
-- swap the embedding step in `app/rag.py` / `app/ingest.py` for a lighter
-  retrieval method (e.g. TF-IDF via scikit-learn, or an embeddings API like
-  Voyage AI/OpenAI) to drop the torch dependency entirely.
+# 📢 Disclaimer
 
-### Resilience across restarts
+This chatbot is designed for educational purposes and demonstrates Retrieval-Augmented Generation using public financial reports. Responses are generated using retrieved document content and should not be considered financial or investment advice.
 
-The FastAPI app also rebuilds the index automatically on startup
-(`ensure_index_ready` in `app/main.py`) if it's missing — so even if Render's
-disk resets between deploys, the very first request after a cold start will
-trigger a rebuild rather than erroring out permanently.
+---
 
-## 4. API reference
+# 👤 Author
 
-| Endpoint       | Method | Description                                      |
-|----------------|--------|---------------------------------------------------|
-| `/`            | GET    | Chat UI                                            |
-| `/api/health`  | GET    | Index/API-key readiness check                      |
-| `/api/chat`    | POST   | `{ "message": str, "history": [{role,content}] }` → `{ answer, sources }` |
-| `/api/reindex` | POST   | Force-rebuild the index from the current source    |
+| Field | Detail |
+|--------|--------|
+| **Name** | Avnish Singh |
+| **Registration Number** | 23BCE11090 |
+| **Application Number** | IN26011337 |
+| **Batch Number** | 1A |
+| **Email** | avnish.23bce11090@vitbhopal.ac.in |
 
-## 5. Customizing
+---
 
-- **Chunking:** tune `CHUNK_SIZE` / `CHUNK_OVERLAP` in `.env`.
-- **Retrieval depth:** tune `TOP_K`.
-- **Model:** change `GEMINI_MODEL` (e.g. to a faster/cheaper or higher-capability model).
-- **System prompt / tone:** edit `SYSTEM_PROMPT` in `app/rag.py`.
-- **Multiple documents:** the current ingest pipeline handles one source at a
-  time; to index several filings, extend `ingest.py` to loop over a list of
-  URLs/paths and tag each chunk with its source name before embedding.
+<div align="center">
 
-## Disclaimer
+### 📄 Built using FastAPI, FAISS, Sentence Transformers & Google Gemini
 
-This tool summarizes and answers questions about a public SEC filing. It is for informational purposes only and is not investment advice.
+</div>

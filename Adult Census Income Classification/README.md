@@ -1,20 +1,20 @@
 # 💰 Adult Census Income Classification
 
-**Name:** Akshat Garg  
+**Name:** Avnish Singh
 
-**Registration Number:** 23BCE10641
+**Registration Number:** 23BCE11090
 
-**Application Number:** IN26011052
+**Application Number:** IN26011337
 
 **Batch Number:** 1A
 
-**Email ID:** akshat.23bce10641@vitbhopal.ac.in 
+**Email ID:** avnish.23bce11090@vitbhopal.ac.in
 
 A machine learning project that predicts whether an individual's annual income exceeds **$50K** based on demographic and employment features from the **Adult Census Income Dataset** (Kaggle).
 
 ---
 
-## 📋 Table of Contents
+# 📋 Table of Contents
 
 - [Overview](#overview)
 - [Dataset](#dataset)
@@ -28,158 +28,172 @@ A machine learning project that predicts whether an individual's annual income e
 
 ---
 
-## 🔍 Overview
+# 🔍 Overview
 
-Income inequality analysis is a well‑known problem in socio‑economic research. This project builds and compares **five classical supervised‑learning classifiers** to predict whether a person earns more than $50K per year using census data. The end-to-end pipeline covers data acquisition, cleaning, feature engineering, model training, and performance evaluation.
+Income inequality analysis is a well-known problem in socio-economic research. This project builds and compares **five classical supervised learning classifiers** to predict whether a person earns more than **$50K per year** using census data. The complete pipeline includes data loading, preprocessing, feature engineering, model training, and performance evaluation.
 
 ---
 
-## 📊 Dataset
+# 📊 Dataset
 
 | Property | Detail |
-|---|---|
-| **Source** | [Adult Census Income – Kaggle](https://www.kaggle.com/datasets/priyamchoksi/adult-census-income-dataset) |
+|----------|--------|
+| **Source** | https://www.kaggle.com/datasets/priyamchoksi/adult-census-income-dataset |
 | **Records** | ~32,561 |
-| **Features** | 14 (age, workclass, education, marital‑status, occupation, etc.) |
-| **Target** | `income` — binary label (`>50K` / `<=50K`) |
+| **Features** | 14 demographic and employment-related attributes |
+| **Target Variable** | `income` (`>50K` / `<=50K`) |
 
-### Key Features
+## Key Features
 
 | Feature | Type | Description |
-|---|---|---|
+|---------|------|-------------|
 | `age` | Numeric | Age of the individual |
-| `workclass` | Categorical | Employment type (Private, Self‑emp, Govt, etc.) |
-| `education` | Categorical | Highest level of education attained |
-| `education.num` | Numeric | Education level (numeric) |
+| `workclass` | Categorical | Employment type |
+| `education` | Categorical | Highest education level |
+| `education.num` | Numeric | Numeric education level |
 | `marital.status` | Categorical | Marital status |
-| `occupation` | Categorical | Type of occupation |
-| `relationship` | Categorical | Family relationship role |
+| `occupation` | Categorical | Occupation type |
+| `relationship` | Categorical | Family relationship |
 | `race` | Categorical | Ethnicity |
 | `sex` | Categorical | Gender |
-| `capital.gain` | Numeric | Capital gains recorded |
-| `capital.loss` | Numeric | Capital losses recorded |
-| `hours.per.week` | Numeric | Average working hours per week |
+| `capital.gain` | Numeric | Capital gain |
+| `capital.loss` | Numeric | Capital loss |
+| `hours.per.week` | Numeric | Weekly working hours |
 | `native.country` | Categorical | Country of origin |
 
 ---
 
-## 🛠️ Project Workflow
+# 🛠️ Project Workflow
 
-```
+```text
 1. Dataset Understanding
-   └─ Load data, inspect dimensions, check class distribution
+   └── Load dataset and inspect its structure
 
 2. Data Cleaning
-   ├─ Strip whitespace from categorical columns
-   ├─ Replace '?' markers with NaN
-   ├─ Impute missing values using column mode
-   └─ Remove duplicate records
+   ├── Remove leading/trailing spaces
+   ├── Replace '?' with NaN
+   ├── Fill missing values
+   └── Remove duplicate records
 
 3. Feature Engineering
-   ├─ Binary-encode the target variable (>50K → 1, <=50K → 0)
-   ├─ One-hot encode categorical features (drop_first)
-   ├─ Stratified train/test split (80/20)
-   └─ Standard scaling of feature set
+   ├── Encode target variable
+   ├── One-hot encode categorical features
+   ├── Split data into training and testing sets
+   └── Apply StandardScaler
 
 4. Model Building
-   └─ Train five classifiers on scaled training data
+   ├── Logistic Regression
+   ├── Decision Tree
+   ├── Random Forest
+   ├── K-Nearest Neighbors
+   └── Support Vector Machine
 
 5. Performance Evaluation
-   └─ Compare models across Accuracy, Precision, Recall, F1, and ROC-AUC
+   ├── Accuracy
+   ├── Precision
+   ├── Recall
+   ├── F1-Score
+   └── ROC-AUC
 ```
 
 ---
 
-## 🤖 Models Used
+# 🤖 Models Used
 
-| # | Algorithm | Description |
-|---|---|---|
-| 1 | **Logistic Regression** | Linear model for binary classification |
-| 2 | **Decision Tree** | Tree-based model using feature splits |
-| 3 | **Random Forest** | Ensemble of decision trees for improved generalization |
-| 4 | **K-Nearest Neighbors** | Instance-based learning using distance metrics |
-| 5 | **Support Vector Machine (SVM)** | Finds optimal hyperplane for class separation |
+| Model | Description |
+|--------|-------------|
+| **Logistic Regression** | Linear classifier for binary prediction |
+| **Decision Tree** | Tree-based classification algorithm |
+| **Random Forest** | Ensemble of multiple decision trees |
+| **K-Nearest Neighbors (KNN)** | Distance-based classification algorithm |
+| **Support Vector Machine (SVM)** | Margin-based classifier |
 
 ---
 
-## 📈 Results
+# 📈 Results
 
-All models are evaluated on the **test set** using the following metrics:
+The trained models are evaluated using the following performance metrics:
 
 | Metric | Description |
-|---|---|
-| **Accuracy** | Overall correct predictions |
-| **Precision** | Ratio of true positives among predicted positives |
-| **Recall** | Ratio of true positives among actual positives |
-| **F1-Score** | Harmonic mean of Precision and Recall |
-| **ROC-AUC** | Area under the Receiver Operating Characteristic curve |
+|--------|-------------|
+| **Accuracy** | Overall prediction accuracy |
+| **Precision** | Correct positive predictions |
+| **Recall** | Ability to identify positive samples |
+| **F1-Score** | Balance between Precision and Recall |
+| **ROC-AUC** | Area under the ROC Curve |
 
-> Detailed comparison results are available inside the Jupyter Notebook.
+> Detailed comparison of all models is available in the Jupyter Notebook.
 
 ---
 
-## 🧰 Tech Stack
+# 🧰 Tech Stack
 
 | Tool / Library | Purpose |
-|---|---|
-| **Python 3** | Programming language |
-| **Pandas** | Data manipulation & analysis |
-| **NumPy** | Numerical computing |
-| **Scikit-learn** | ML models, preprocessing, metrics |
-| **KaggleHub** | Automated dataset download |
-| **Jupyter Notebook** | Interactive development environment |
+|---------------|---------|
+| Python 3 | Programming Language |
+| Pandas | Data manipulation |
+| NumPy | Numerical computation |
+| Scikit-learn | Machine learning algorithms |
+| KaggleHub | Dataset download |
+| Jupyter Notebook | Development environment |
 
 ---
 
-## 🚀 Getting Started
+# 🚀 Getting Started
 
-### Prerequisites
+## Prerequisites
 
-- Python ≥ 3.8
-- pip / conda package manager
-- Kaggle account (for dataset download via `kagglehub`)
+- Python 3.8 or above
+- pip or conda
+- Kaggle account
+- Kaggle API configured
 
-### Installation
+## Installation
 
 ```bash
-# 1. Clone the repository
+# Clone the repository
 git clone <repository-url>
+
+# Open the project directory
 cd "Adult Census Income Classification"
 
-# 2. Install dependencies
+# Install dependencies
 pip install numpy pandas scikit-learn kagglehub jupyter
 
-# 3. Launch the notebook
-jupyter notebook "Assignment Akshat Garg.ipynb"
+# Start Jupyter Notebook
+jupyter notebook "Assignment.ipynb"
 ```
 
-> **Note:** The notebook automatically downloads the dataset using `kagglehub`. Ensure your Kaggle API credentials are configured (`~/.kaggle/kaggle.json`).
+> **Note:** Ensure your `kaggle.json` API credentials are configured before running the notebook.
 
 ---
 
-## 📁 Project Structure
+# 📁 Project Structure
 
-```
+```text
 Adult Census Income Classification/
-├── Assignment Akshat Garg.ipynb   # Main notebook with full pipeline
-├── README.md                      # Project documentation (this file)
-└── anaconda_projects/             # Anaconda project files
+│
+├── Assignment.ipynb
+├── README.md
+└── anaconda_projects/
 ```
 
 ---
 
-## 👤 Author
+# 👤 Author
 
 | Field | Detail |
-|---|---|
-| **Name** | Akshat Garg |
-| **Registration No.** | 23BCE10641 |
-| **Application No.** | IN26011052 |
-| **Batch** | 1A |
-| **Email** | akshat.23bce10641@vitbhopal.ac.in |
+|--------|--------|
+| **Name** | Avnish Singh |
+| **Registration Number** | 23BCE11090 |
+| **Application Number** | IN26011337 |
+| **Batch Number** | 1A |
+| **Email** | avnish.23bce11090@vitbhopal.ac.in |
 
 ---
 
-<p align="center">
-  <i>Built with ❤️ using Python & Scikit-learn</i>
-</p>
+<div align="center">
+
+### Built using Python & Scikit-learn
+
+</div>

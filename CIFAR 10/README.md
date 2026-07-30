@@ -1,20 +1,20 @@
 # 🖼️ CIFAR-10 Image Classification using CNN
 
-**Name:** Akshat Garg  
+**Name:** Avnish Singh
 
-**Registration Number:** 23BCE10641
+**Registration Number:** 23BCE11090
 
-**Application Number:** IN26011052
+**Application Number:** IN26011337
 
 **Batch Number:** 1A
 
-**Email ID:** akshat.23bce10641@vitbhopal.ac.in
+**Email ID:** avnish.23bce11090@vitbhopal.ac.in
 
 A deep learning project that classifies **32×32 RGB images** into **10 categories** using a custom **Convolutional Neural Network (CNN)** built with TensorFlow/Keras, targeting **85%+ accuracy**.
 
 ---
 
-## 📋 Table of Contents
+# 📋 Table of Contents
 
 - [Overview](#overview)
 - [Dataset](#dataset)
@@ -24,29 +24,30 @@ A deep learning project that classifies **32×32 RGB images** into **10 categori
 - [Tech Stack](#tech-stack)
 - [Getting Started](#getting-started)
 - [Project Structure](#project-structure)
+- [Author](#author)
 
 ---
 
-## 🔍 Overview
+# 🔍 Overview
 
-CIFAR-10 is a widely-used benchmark dataset in computer vision. This project builds a custom **CNN with batch normalization, dropout, and data augmentation** to classify small images into 10 real-world object categories. The model is trained with a learning rate scheduler and evaluated using accuracy curves, a classification report, and a confusion matrix.
+CIFAR-10 is one of the most widely used benchmark datasets in computer vision. This project develops a custom **Convolutional Neural Network (CNN)** with **Batch Normalization, Dropout, and Data Augmentation** to classify color images into ten real-world object categories. The model is trained using TensorFlow/Keras and evaluated using multiple performance metrics and visualizations.
 
 ---
 
-## 📊 Dataset
+# 📊 Dataset
 
 | Property | Detail |
-|---|---|
-| **Source** | [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html) (loaded via `tf.keras.datasets`) |
+|----------|--------|
+| **Source** | https://www.cs.toronto.edu/~kriz/cifar.html |
 | **Training Images** | 50,000 |
 | **Test Images** | 10,000 |
 | **Image Size** | 32 × 32 × 3 (RGB) |
 | **Classes** | 10 |
 
-### Classes
+## Classes
 
-| # | Class | # | Class |
-|---|---|---|---|
+| Class ID | Category | Class ID | Category |
+|----------|----------|----------|----------|
 | 0 | Airplane | 5 | Dog |
 | 1 | Automobile | 6 | Frog |
 | 2 | Bird | 7 | Horse |
@@ -55,138 +56,157 @@ CIFAR-10 is a widely-used benchmark dataset in computer vision. This project bui
 
 ---
 
-## 🛠️ Project Workflow
+# 🛠️ Project Workflow
 
-```
+```text
 1. Environment Setup
-   └─ Install TensorFlow, Matplotlib, NumPy, Scikit-learn, Seaborn
+   └── Install TensorFlow, NumPy, Matplotlib, Scikit-learn and Seaborn
 
-2. Data Loading
-   └─ Load CIFAR-10 directly from tf.keras.datasets (pre-split)
+2. Dataset Loading
+   └── Load CIFAR-10 dataset directly using tf.keras.datasets
 
 3. Data Exploration
-   └─ Visualize 25 sample images with their class labels
+   ├── Visualize sample images
+   └── Verify dataset dimensions and class distribution
 
-4. Preprocessing
-   ├─ Normalize pixel values from [0, 255] → [0, 1]
-   └─ Apply data augmentation on training set
-       ├─ Rotation (±15°)
-       ├─ Width/Height shift (10%)
-       └─ Horizontal flip
+4. Data Preprocessing
+   ├── Normalize pixel values
+   ├── Apply data augmentation
+   └── Prepare training and testing datasets
 
 5. Model Building
-   └─ Design a 3-block CNN with BatchNorm, Dropout & Dense head
+   └── Design a 3-block CNN with Batch Normalization and Dropout
 
 6. Model Training
-   ├─ Train for 30 epochs with batch size 64
-   └─ ReduceLROnPlateau callback (factor=0.5, patience=3)
+   ├── Train for 30 epochs
+   ├── Apply learning rate scheduling
+   └── Monitor validation performance
 
-7. Evaluation
-   ├─ Test accuracy and loss
-   ├─ Training vs Validation accuracy/loss curves
-   ├─ Prediction visualization (correct = green, wrong = red)
-   ├─ Classification report (Precision, Recall, F1 per class)
-   └─ Confusion matrix heatmap
+7. Model Evaluation
+   ├── Test Accuracy
+   ├── Test Loss
+   ├── Classification Report
+   ├── Confusion Matrix
+   └── Prediction Visualization
 ```
 
 ---
 
-## 🏗️ Model Architecture
+# 🏗️ Model Architecture
 
-A custom **Sequential CNN** with 3 convolutional blocks:
+A custom **Sequential CNN** consisting of three convolutional blocks.
 
-| Block | Layers | Filters | Details |
-|---|---|---|---|
-| **Block 1** | 2 × Conv2D + BatchNorm + MaxPool + Dropout | 32 | 3×3 kernel, same padding, 25% dropout |
-| **Block 2** | 2 × Conv2D + BatchNorm + MaxPool + Dropout | 64 | 3×3 kernel, same padding, 25% dropout |
-| **Block 3** | 2 × Conv2D + BatchNorm + MaxPool + Dropout | 128 | 3×3 kernel, same padding, 25% dropout |
-| **Head** | Flatten → Dense → Softmax | — | 10-class output layer |
+| Block | Layers | Filters | Description |
+|--------|---------|---------|-------------|
+| **Block 1** | Conv2D → Conv2D → BatchNorm → MaxPooling → Dropout | 32 | Low-level feature extraction |
+| **Block 2** | Conv2D → Conv2D → BatchNorm → MaxPooling → Dropout | 64 | Intermediate feature extraction |
+| **Block 3** | Conv2D → Conv2D → BatchNorm → MaxPooling → Dropout | 128 | High-level feature extraction |
+| **Output Head** | Flatten → Dense → Softmax | — | 10-class classification |
 
-### Training Configuration
+## Training Configuration
 
 | Parameter | Value |
-|---|---|
-| Input Shape | 32 × 32 × 3 (RGB) |
-| Optimizer | Adam |
-| Loss Function | Sparse Categorical Cross-Entropy |
-| Batch Size | 64 |
-| Max Epochs | 30 |
-| LR Scheduler | ReduceLROnPlateau (min LR = 1e-6) |
-| Data Augmentation | Rotation, shift, horizontal flip |
+|-----------|-------|
+| **Input Shape** | 32 × 32 × 3 |
+| **Optimizer** | Adam |
+| **Loss Function** | Sparse Categorical Cross-Entropy |
+| **Batch Size** | 64 |
+| **Maximum Epochs** | 30 |
+| **Learning Rate Scheduler** | ReduceLROnPlateau |
+| **Data Augmentation** | Rotation, Shift, Horizontal Flip |
 
 ---
 
-## 📈 Results
+# 📈 Results
 
-The model is evaluated on the **10,000 test images** using:
+The trained CNN model is evaluated using the following metrics:
 
 | Metric | Description |
-|---|---|
-| **Test Accuracy** | Overall classification accuracy on unseen data |
-| **Test Loss** | Sparse categorical cross-entropy loss on test set |
-| **Precision** | Per-class ratio of true positives to predicted positives |
-| **Recall** | Per-class ratio of true positives to actual positives |
-| **F1-Score** | Per-class harmonic mean of Precision and Recall |
-| **Confusion Matrix** | 10×10 heatmap of predicted vs actual labels |
+|--------|-------------|
+| **Test Accuracy** | Overall classification accuracy |
+| **Test Loss** | Sparse categorical cross-entropy loss |
+| **Precision** | Per-class prediction accuracy |
+| **Recall** | Ability to identify correct class samples |
+| **F1-Score** | Harmonic mean of Precision and Recall |
+| **Confusion Matrix** | Predicted vs Actual class visualization |
 
-Additional visualizations:
-- 📉 Training vs Validation **Accuracy** curve
-- 📉 Training vs Validation **Loss** curve
-- 🖼️ Predicted vs Actual labels on sample test images (color-coded)
+### Additional Visualizations
 
-> Detailed results, curves, and confusion matrix are available inside the Jupyter Notebook.
+- 📈 Training Accuracy vs Validation Accuracy
+- 📉 Training Loss vs Validation Loss
+- 🖼️ Predicted vs Actual Image Classification
+- 📊 Confusion Matrix Heatmap
+
+> Detailed training curves, classification report, and confusion matrix are available in the Jupyter Notebook.
 
 ---
 
-## 🧰 Tech Stack
+# 🧰 Tech Stack
 
 | Tool / Library | Purpose |
-|---|---|
-| **Python 3** | Programming language |
-| **TensorFlow / Keras** | Deep learning framework for CNN |
-| **NumPy** | Numerical computing |
-| **Matplotlib** | Plotting training curves and sample images |
-| **Seaborn** | Confusion matrix heatmap |
-| **Scikit-learn** | Classification report and confusion matrix |
-| **Jupyter Notebook** | Interactive development environment |
+|---------------|---------|
+| Python 3 | Programming Language |
+| TensorFlow / Keras | Deep Learning Framework |
+| NumPy | Numerical Computing |
+| Matplotlib | Data Visualization |
+| Seaborn | Statistical Visualization |
+| Scikit-learn | Model Evaluation |
+| Jupyter Notebook | Development Environment |
 
 ---
 
-## 🚀 Getting Started
+# 🚀 Getting Started
 
-### Prerequisites
+## Prerequisites
 
-- Python ≥ 3.8
-- pip / conda package manager
+- Python 3.8 or later
+- pip or conda
 
-### Installation
+## Installation
 
 ```bash
-# 1. Clone the repository
+# Clone the repository
 git clone <repository-url>
+
+# Open the project directory
 cd "CIFAR 10"
 
-# 2. Install dependencies
+# Install required packages
 pip install tensorflow matplotlib numpy scipy scikit-learn seaborn
 
-# 3. Launch the notebook
-jupyter notebook "CIFAR-10 AKSHAT GARG 23BCE10641.ipynb"
+# Launch Jupyter Notebook
+jupyter notebook "CIFAR-10.ipynb"
 ```
 
-> **Note:** The CIFAR-10 dataset is downloaded automatically by TensorFlow on first run (~170 MB). No Kaggle account needed.
+> **Note:** The CIFAR-10 dataset is automatically downloaded by TensorFlow during the first execution. No Kaggle account is required.
 
 ---
 
-## 📁 Project Structure
+# 📁 Project Structure
 
-```
+```text
 CIFAR 10/
-├── CIFAR-10 AKSHAT GARG 23BCE10641.ipynb   # Main notebook (full pipeline)
-└── README.md                                # Project documentation
+│
+├── CIFAR-10.ipynb
+└── README.md
 ```
 
 ---
 
-<p align="center">
-  <i>Built with ❤️ using Python & TensorFlow</i>
-</p>
+# 👤 Author
+
+| Field | Detail |
+|--------|--------|
+| **Name** | Avnish Singh |
+| **Registration Number** | 23BCE11090 |
+| **Application Number** | IN26011337 |
+| **Batch Number** | 1A |
+| **Email** | avnish.23bce11090@vitbhopal.ac.in |
+
+---
+
+<div align="center">
+
+### Built using Python & TensorFlow
+
+</div>

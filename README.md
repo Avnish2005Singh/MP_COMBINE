@@ -1,14 +1,14 @@
 # 📂 AI & Machine Learning Projects Portfolio
 
-**Name:** Akshat Garg  
+**Name:** Avnish Singh
 
-**Registration Number:** 23BCE10641
+**Registration Number:** 23BCE11090
 
-**Application Number:** IN26011052
+**Application Number:** IN26011337
 
 **Batch Number:** 1A
 
-**Email ID:** akshat.23bce10641@vitbhopal.ac.in 
+**Email ID:** avnish.23bce11090@vitbhopal.ac.in
 
 ---
 
@@ -18,17 +18,17 @@ A collection of **9 projects** spanning Machine Learning, Deep Learning, Compute
 
 ## 📑 Projects at a Glance
 
-| # | Project | Domain | Tech Highlights | Live Demo |
-|---|---|---|---|---|
-| 1 | [Adult Census Income Classification](./Adult%20Census%20Income%20Classification/) | ML — Classification | Logistic Regression, Decision Tree, Random Forest, KNN, SVM | — |
-| 2 | [Cancer Classification (Brain Tumor MRI)](./Cancer%20Classification/) | DL — Medical Imaging | CNN, TensorFlow, ImageDataGenerator, 4-class MRI | — |
-| 3 | [Car Price Prediction](./car%20price%20prediction/) | ML — Regression | Random Forest, Flask, Pickle | [🌍 Live on Render](https://car-price-prediction-app-00au.onrender.com) |
-| 4 | [CIFAR-10 Image Classification](./CIFAR%2010/) | DL — Computer Vision | CNN, Data Augmentation, BatchNorm | — |
-| 5 | [LFW Face Recognition](./LFW%20face%20recognition/) | DL — Face Recognition | CNN, LFW Dataset, 7-class face ID | — |
-| 6 | [Movie Recommendation System](./Movie-Recommendation-System/) | ML — NLP / Recommender | TF-IDF, Cosine Similarity, Flask | — |
-| 7 | [RAG Chatbot (Amazon 10-Q)](./Rag_Chatbot/) | NLP — RAG | FastAPI, FAISS, Gemini AI, Sentence-Transformers | — |
-| 8 | [CartPole (PPO)](./cartpole/) | RL — Control | Stable-Baselines3, PPO, Gymnasium | — |
-| 9 | [Lunar Lander (DQN)](./lunar%20lander/) | RL — Control | Stable-Baselines3, DQN, Box2D | — |
+| # | Project | Domain | Tech Highlights | 
+|---|---|---|---|
+| 1 | [Adult Census Income Classification](./Adult%20Census%20Income%20Classification/) | ML — Classification | Logistic Regression, Decision Tree, Random Forest, KNN, SVM | 
+| 2 | [Cancer Classification (Brain Tumor MRI)](./Cancer%20Classification/) | DL — Medical Imaging | CNN, TensorFlow, ImageDataGenerator, 4-class MRI | 
+| 3 | [Car Price Prediction](./car%20price%20prediction/) | ML — Regression | Random Forest, Flask, Pickle | 
+| 4 | [CIFAR-10 Image Classification](./CIFAR%2010/) | DL — Computer Vision | CNN, Data Augmentation, BatchNorm | 
+| 5 | [LFW Face Recognition](./LFW%20face%20recognition/) | DL — Face Recognition | CNN, LFW Dataset, 7-class face ID | 
+| 6 | [Movie Recommendation System](./Movie-Recommendation-System/) | ML — NLP / Recommender | TF-IDF, Cosine Similarity, Flask | 
+| 7 | [RAG Chatbot (Amazon 10-Q)](./Rag_Chatbot/) | NLP — RAG | FastAPI, FAISS, Gemini AI, Sentence-Transformers | 
+| 8 | [CartPole (PPO)](./cartpole/) | RL — Control | Stable-Baselines3, PPO, Gymnasium | 
+| 9 | [Lunar Lander (DQN)](./lunar%20lander/) | RL — Control | Stable-Baselines3, DQN, Box2D | 
 
 ---
 
@@ -56,11 +56,9 @@ Classifies brain MRI images into **4 categories** (Glioma, Meningioma, No Tumor,
 
 Predicts the selling price of used cars using a **Random Forest Regressor**, deployed as a **Flask web app** on Render.
 
-🌍 **Live Demo:** [https://car-price-prediction-app-00au.onrender.com](https://car-price-prediction-app-00au.onrender.com)
 
 **Dataset:** Vehicle Dataset from CarDekho (Kaggle) — ~301 records  
 **Features:** Present Price, Kms Driven, Fuel Type, Transmission, Car Age, etc.  
-**Deployment:** Flask + Pickle → Render
 
 ---
 
@@ -152,5 +150,5 @@ Trains an autonomous spacecraft agent to safely land on a designated pad using *
 ---
 
 <p align="center">
-  <i>Built with ❤️ by Akshat Garg</i>
+  <i>By Avnish Singh</i>
 </p>

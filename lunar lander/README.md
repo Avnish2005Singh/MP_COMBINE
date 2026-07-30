@@ -1,164 +1,244 @@
-# Autonomous Lunar Landing using Proximal Policy Optimization (PPO)
+# 🚀 Autonomous Lunar Landing using Proximal Policy Optimization (PPO)
 
-A Deep Reinforcement Learning project focused on training an autonomous spacecraft agent to safely land on a designated landing pad using the Box2D physics engine physics simulator. 
+A Deep Reinforcement Learning project focused on training an autonomous spacecraft agent to safely land on a designated landing pad using the **Box2D physics engine** and the **LunarLander-v3** environment.
 
-## Developer Information
-**Name:** Akshat Garg  
+---
 
-**Registration Number:** 23BCE10641
+# 👨‍💻 Developer Information
 
-**Application Number:** IN26011052
+**Name:** Avnish Singh
+
+**Registration Number:** 23BCE11090
+
+**Application Number:** IN26011337
 
 **Batch Number:** 1A
 
-**Email ID:** akshat.23bce10641@vitbhopal.ac.in 
-
-* **Development Environment:** macOS (Apple Silicon M2 Pro/Max/Base architecture)
+**Email ID:** avnish.23bce11090@vitbhopal.ac.in
 
 ---
 
-## Project Objective
-The goal of this implementation is to leverage the Actor-Critic framework via PPO to master the continuous flight control dynamics of the LunarLander environment[cite: 1]. Instead of utilizing hand-crafted rule-based physics equations, the agent organically derives an optimal thrust policy through active exploration and cumulative reward maximization[cite: 1].
+# 🎯 Project Objective
 
-### Environment Specifications
-* **Environment Name:** `LunarLander-v3`[cite: 1]
-* **Observation Space:** 8-Dimensional continuous vector tracking positions ($x, y$), velocities ($v_x, v_y$), tilt angle, angular velocity, and left/right leg ground contact assertions[cite: 1].
-* **Action Space:** Discrete (4) representing: Do nothing, fire left orientation engine, fire main engine, or fire right orientation engine[cite: 1].
+The objective of this project is to train an autonomous lunar landing agent using the **Proximal Policy Optimization (PPO)** algorithm. Instead of manually designing control rules, the agent learns an optimal landing strategy through trial-and-error interactions with the environment, maximizing cumulative rewards while achieving safe and stable landings.
 
 ---
 
-## Project Directory Layout
+# 🌕 Environment Specifications
+
+| Property | Detail |
+|----------|--------|
+| **Environment** | `LunarLander-v3` |
+| **Physics Engine** | Box2D |
+| **Observation Space** | 8-dimensional continuous state vector |
+| **Action Space** | 4 Discrete Actions |
+| **Algorithm** | Proximal Policy Optimization (PPO) |
+| **Framework** | Stable-Baselines3 |
+
+### Observation Space
+
+The environment provides:
+
+- Horizontal Position (`x`)
+- Vertical Position (`y`)
+- Horizontal Velocity (`vx`)
+- Vertical Velocity (`vy`)
+- Lander Angle
+- Angular Velocity
+- Left Leg Contact
+- Right Leg Contact
+
+### Action Space
+
+| Action | Description |
+|---------|-------------|
+| **0** | Do Nothing |
+| **1** | Fire Left Orientation Engine |
+| **2** | Fire Main Engine |
+| **3** | Fire Right Orientation Engine |
+
+---
+
+# 📁 Project Structure
+
 ```text
 LunarLander-PPO/
+│
 ├── models/
-│   └── ppo_lunarlander.zip     # Saved trained PPO policy network weights
+│   └── ppo_lunarlander.zip
+│
 ├── logs/
-│   └── training_monitor.csv    # Evaluated step-by-step rolling environment metrics
+│   └── training_monitor.csv
+│
 ├── videos/
-│   └── rl-video-episode-0.mp4  # Stitched evaluation flight recording
+│   └── rl-video-episode-0.mp4
+│
 ├── graphs/
-│   └── learning_curve.png      # Rendered performance progression plot
-├── train.py                    # Policy initialization and baseline training loop
-├── evaluate.py                 # Quantitative deterministic verification script
-├── test.py                     # Visual environment deployment runtime execution
-├── plot_training.py            # Custom parsing utility for monitoring logs
-└── requirements.txt            # System dependencies manifest
-
+│   └── learning_curve.png
+│
+├── train.py
+├── evaluate.py
+├── test.py
+├── record_video.py
+├── plot_training.py
+├── requirements.txt
+└── README.md
 ```
 
 ---
 
-## System Setup & Installation
+# ⚙️ System Requirements
 
-Since the Box2D physics engine requires compiling C++ libraries locally on macOS architectures, the environment relies on standard build tools management via Conda.
+- Python 3.10
+- Conda (Recommended)
+- Stable-Baselines3
+- Gymnasium
+- Box2D
+- NumPy
+- Matplotlib
+- Pandas
 
-1. **Clone the repository:**
+---
+
+# 🚀 Installation
+
+## 1. Clone the Repository
+
 ```bash
-git clone [https://github.com/YOUR_GITHUB_USERNAME/LunarLander-PPO.git](https://github.com/YOUR_GITHUB_USERNAME/LunarLander-PPO.git)
-cd LunarLander-PPO
+git clone <repository-url>
 
+cd LunarLander-PPO
 ```
 
+## 2. Create Conda Environment
 
-2. **Initialize and activate the Conda environment:**
 ```bash
 conda create -n lunar_lander python=3.10 -y
-conda activate lunar_lander
 
+conda activate lunar_lander
 ```
 
+## 3. Install Dependencies
 
-3. **Install the required system build tools and package dependencies:**
 ```bash
 conda install -c conda-forge swig -y
-pip install -r requirements.txt
 
+pip install -r requirements.txt
 ```
 
+---
 
+# ⚙️ Hyperparameter Configuration
+
+| Parameter | Value |
+|-----------|-------|
+| **Policy** | MlpPolicy |
+| **Learning Rate** | 3 × 10⁻⁴ |
+| **Discount Factor (γ)** | 0.99 |
+| **Batch Size** | 64 |
+| **Rollout Steps** | 2048 |
+| **Optimization Epochs** | 10 |
+| **Clip Range** | 0.2 |
 
 ---
 
-## Hyperparameter Configuration
+# ▶️ Execution Guide
 
-The implementation utilizes baseline settings optimized for multi-layer perceptron processing layers:
-
-* **Network Policy:** `MlpPolicy`
-
-* **Learning Rate ($e$):** $3 \times 10^{-4}$
-
-* **Discount Factor ($\gamma$):** $0.99$
-
-* **Batch Size:** $64$
-
-* **Rollout Steps ($n$):** $2048$
-
-* **Optimization Epochs:** $10$
-
-* **Clip Range:** $0.2$
-
-
----
-
-## Execution Guide
-
-### 1. Training the Agent
-
-Run the base optimization loop to generate experience trajectories up to 500,000 timesteps:
+## 1. Train the PPO Agent
 
 ```bash
 python train.py
-
-```
-
-### 2. Quantitative Evaluation
-
-Run the model over multiple consecutive episodes to extract performance metrics:
-
-```bash
-python evaluate.py
-
-```
-
-### 3. Visual Human Rendering
-
-Launch a real-time simulator window showing the trained weights controlling the vehicle:
-
-```bash
-python test.py
-
-```
-
-### 4. Automated Video Export
-
-Generate unified `.mp4` recordings of completed flights using the wrapper interface:
-
-```bash
-python record_video.py
-
-```
-
-### 5. Learning Curve Plotting
-
-Generate the localized graph parsing the training history logs:
-
-```bash
-python plot_training.py
-
 ```
 
 ---
 
-## Empirically Achieved Performance
+## 2. Evaluate the Trained Agent
 
-The agent converged smoothly inside the 500k training timestep limit, breaking out of negative reward boundaries within the first 300 episodes and steadily flatlining near peak capability.
+```bash
+python evaluate.py
+```
 
-* **Deterministic Mean Evaluation Score (20 Episodes):** $170.91 \pm 101.20$
-* **Peak Test Runs Realized Scores:**
-* Episode 1: **256.16**
-* Episode 2: **193.09**
-* Episode 3: **233.42**
-* Episode 4: **240.13**
-* Episode 5: **234.41**
+---
 
-According to the scoring tier matrices, maintaining consistent values tracking above $+200$ asserts that the policy has achieved an **Excellent** operational rating, executing stable, center-pad touchdowns.
+## 3. Test the Agent
+
+```bash
+python test.py
+```
+
+---
+
+## 4. Record Gameplay Video
+
+```bash
+python record_video.py
+```
+
+---
+
+## 5. Plot Learning Curve
+
+```bash
+python plot_training.py
+```
+
+---
+
+# 📈 Performance
+
+The PPO agent successfully learned to perform stable lunar landings after training for approximately **500,000 timesteps**.
+
+### Evaluation Results
+
+| Metric | Value |
+|---------|-------|
+| **Mean Evaluation Score (20 Episodes)** | **170.91 ± 101.20** |
+| **Training Timesteps** | 500,000 |
+| **Environment** | LunarLander-v3 |
+
+### Sample Episode Scores
+
+| Episode | Score |
+|----------|-------|
+| 1 | 256.16 |
+| 2 | 193.09 |
+| 3 | 233.42 |
+| 4 | 240.13 |
+| 5 | 234.41 |
+
+The trained policy consistently achieves high rewards and demonstrates stable landings on the designated landing pad.
+
+---
+
+# 🛠️ Tech Stack
+
+| Tool / Library | Purpose |
+|---------------|---------|
+| **Python 3.10** | Programming Language |
+| **Stable-Baselines3** | PPO Implementation |
+| **Gymnasium** | Reinforcement Learning Environment |
+| **Box2D** | Physics Simulation |
+| **NumPy** | Numerical Computing |
+| **Matplotlib** | Learning Curve Visualization |
+| **Pandas** | Log Processing |
+| **Conda** | Environment Management |
+
+---
+
+# 👤 Author
+
+| Field | Detail |
+|--------|--------|
+| **Name** | Avnish Singh |
+| **Registration Number** | 23BCE11090 |
+| **Application Number** | IN26011337 |
+| **Batch Number** | 1A |
+| **Email** | avnish.23bce11090@vitbhopal.ac.in |
+
+---
+
+<div align="center">
+
+### 🚀 Built using Stable-Baselines3, Gymnasium & Python
+
+</div>
